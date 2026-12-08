@@ -1,0 +1,14 @@
+{
+  "name": "zentei",
+  "description": "Zentei for Claude Code: the browser login to Zentei and the Zentei Space for pages people read.",
+  "owner": {
+    "name": "Digital Nativ GmbH"
+  },
+  "plugins": [
+    {
+      "name": "zentei",
+      "source": "./plugins/zentei",
+      "description": "Connects Claude Code to Zentei with a browser login and keeps pages for people in the Zentei Space instead of artifacts or Paradev Pages."
+    }
+  ]
+}

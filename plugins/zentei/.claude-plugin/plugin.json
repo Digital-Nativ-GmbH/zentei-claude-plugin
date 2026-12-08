@@ -1,0 +1,17 @@
+{
+  "name": "zentei",
+  "description": "Connects Claude Code to Zentei with a browser login and keeps pages for people in the Zentei Space instead of artifacts or Paradev Pages.",
+  "author": {
+    "name": "Digital Nativ GmbH"
+  },
+  "homepage": "https://app.zentei.io/account/mcp",
+  "mcpServers": {
+    "zentei": {
+      "type": "http",
+      "url": "https://app.zentei.io/api/mcp",
+      "headers": {
+        "X-Zentei-Client": "claude-code-plugin"
+      }
+    }
+  }
+}
