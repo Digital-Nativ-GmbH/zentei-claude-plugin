@@ -11,8 +11,9 @@ The Space is where pages for people live. Agents publish HTML pages and Markdown
 Every publish is a version. The team and customers read the pages and pin comments to elements, and
 those comments come back here through MCP. It replaces claude.ai artifacts and Paradev Pages. **Never
 use the `Artifact` tool or Paradev Pages for this**: the whole point is that the content and the comments
-stay on Zentei's own server. A visual design is no page for the Space: Claude Design (the `Artifact`
-tool's Design type) stays the place for it.
+stay on Zentei's own server. A visual design is made in Claude Design (the `Artifact` tool's Design
+type). Once it stands, or when the user asks, file it here for the team and the customer to comment on:
+see "Files and designs" below.
 
 The tools come from Zentei's MCP server: `mcp__plugin_zentei_zentei__…` when the Zentei plugin for Claude
 Code connects it, `mcp__zentei__…` when a personal token does. Below they go by their short names. If
@@ -60,6 +61,13 @@ customer's data on a page.
 - **HTML** (`html`) is for anything visual or interactive: dashboards, charts, design drafts and
   comparisons. A page is one self-contained document.
 - A page keeps its format across versions.
+
+## Files and designs
+
+`publish_space_page` with `upload: true` instead of the document answers with a one-time address that takes
+a file from `curl`. Use it for an HTML file of more than about 40 KB, and for a canvas from Claude Design:
+its answer lists the steps. All artboards become one page with working controls and pins on every element.
+The canvas stays the place to change the design; file it again with `page_id` as the next version.
 
 ## The content policy for HTML pages
 
