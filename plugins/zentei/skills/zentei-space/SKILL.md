@@ -11,7 +11,8 @@ The Space is where pages for people live. Agents publish HTML pages and Markdown
 Every publish is a version. The team and customers read the pages and pin comments to elements, and
 those comments come back here through MCP. It replaces claude.ai artifacts and Paradev Pages. **Never
 use the `Artifact` tool or Paradev Pages for this**: the whole point is that the content and the comments
-stay on Zentei's own server.
+stay on Zentei's own server. A visual design is no page for the Space: Claude Design (the `Artifact`
+tool's Design type) stays the place for it.
 
 The tools come from Zentei's MCP server: `mcp__plugin_zentei_zentei__…` when the Zentei plugin for Claude
 Code connects it, `mcp__zentei__…` when a personal token does. Below they go by their short names. If

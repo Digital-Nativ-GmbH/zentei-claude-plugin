@@ -8,7 +8,8 @@ so content and comments stay on Zentei's own server.
 - **Skill `zentei-space`**: publish HTML pages and Markdown docs to the Space and work through the
   comments people pin to them.
 - **Guard**: blocks making claude.ai artifacts, publishing Paradev Pages and writing Claude Docs, and
-  points to the Space instead. Reading an artifact someone sent you still works.
+  points to the Space instead. Reading an artifact someone sent you still works, and so does
+  Claude Design (artifacts made from the Design type).
 
 ## Install
 
