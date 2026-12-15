@@ -11,6 +11,11 @@ so content and comments stay on Zentei's own server.
   points to the Space instead. Editing a Claude Doc that exists still works, and so do reading an artifact
   someone sent you and Claude Design (artifacts made from the Design type).
 
+- **Changelog**: when a push reaches the main branch, or Claude merges a pull request, Claude adds what is
+  new to the project's changelog in Zentei. Only for a repository connected to a Zentei project (Settings ›
+  GitHub), where the changelog can also be switched off for everyone. Pushes made outside Claude Code are
+  caught up with the next one.
+
 ## Switch it off for a project
 
 In a project that does not use Zentei, put this into `.claude/settings.local.json` and restart Claude Code:
@@ -19,7 +24,8 @@ In a project that does not use Zentei, put this into `.claude/settings.local.jso
 { "env": { "ZENTEI_SPACE_GUARD": "off" } }
 ```
 
-The guard then lets everything through and the note at the start of a session stays away.
+The guard then lets everything through, the note at the start of a session stays away, and no changelog is
+written. To switch off only the changelog, use `"ZENTEI_CHANGELOG": "off"`.
 
 ## Install
 
@@ -45,6 +51,7 @@ Disconnect the login under Account › AI agents: https://app.zentei.io/account/
 
 ```sh
 bash tests/guard.sh
+bash tests/changelog.sh
 ```
 
 This repository holds no secrets: every user logs in with their own Zentei account.
