@@ -7,9 +7,19 @@ so content and comments stay on Zentei's own server.
   there is no token to copy. Claude Code keeps the login on your machine and renews it by itself.
 - **Skill `zentei-space`**: publish HTML pages and Markdown docs to the Space and work through the
   comments people pin to them.
-- **Guard**: blocks making claude.ai artifacts, publishing Paradev Pages and writing Claude Docs, and
-  points to the Space instead. Reading an artifact someone sent you still works, and so does
-  Claude Design (artifacts made from the Design type).
+- **Guard**: blocks making claude.ai artifacts, publishing Paradev Pages and making new Claude Docs, and
+  points to the Space instead. Editing a Claude Doc that exists still works, and so do reading an artifact
+  someone sent you and Claude Design (artifacts made from the Design type).
+
+## Switch it off for a project
+
+In a project that does not use Zentei, put this into `.claude/settings.local.json` and restart Claude Code:
+
+```json
+{ "env": { "ZENTEI_SPACE_GUARD": "off" } }
+```
+
+The guard then lets everything through and the note at the start of a session stays away.
 
 ## Install
 
@@ -30,5 +40,11 @@ claude plugin uninstall zentei@zentei     # remove
 ```
 
 Disconnect the login under Account › AI agents: https://app.zentei.io/account/mcp
+
+## Test
+
+```sh
+bash tests/guard.sh
+```
 
 This repository holds no secrets: every user logs in with their own Zentei account.

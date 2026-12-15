@@ -2,7 +2,7 @@
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Bash|Artifact|mcp__.*__pages_publish|mcp__claude_ai_Claude_Docs__(create|batch|update)",
+        "matcher": "Bash|Artifact|mcp__.*__pages_publish|mcp__claude_ai_Claude_Docs__batch",
         "hooks": [
           {
             "type": "command",
@@ -16,7 +16,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "cat \"${CLAUDE_PLUGIN_ROOT}/scripts/session-start.md\""
+            "command": "[ \"$ZENTEI_SPACE_GUARD\" = off ] || cat \"${CLAUDE_PLUGIN_ROOT}/scripts/session-start.md\""
           }
         ]
       }
