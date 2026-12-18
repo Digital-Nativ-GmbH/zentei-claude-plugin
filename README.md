@@ -15,6 +15,8 @@ so content and comments stay on Zentei's own server.
   new to the project's changelog in Zentei. Only for a repository connected to a Zentei project (Settings ›
   GitHub), where the changelog can also be switched off for everyone. Pushes made outside Claude Code are
   caught up with the next one.
+- **Tickets**: no work without a ticket. Before its first change in a repository Claude looks for the ticket, feature or milestone in the project's Werkstatt, makes a ticket if there is none, and keeps
+  its status up to date. The next call goes through, also where the repository has no project in Zentei.
 
 ## Switch it off for a project
 
@@ -25,7 +27,8 @@ In a project that does not use Zentei, put this into `.claude/settings.local.jso
 ```
 
 The guard then lets everything through, the note at the start of a session stays away, and no changelog is
-written. To switch off only the changelog, use `"ZENTEI_CHANGELOG": "off"`.
+written and no ticket asked for. To switch off only the changelog, use `"ZENTEI_CHANGELOG": "off"`, only the
+tickets `"ZENTEI_TICKETS": "off"`.
 
 ## Install
 
@@ -52,6 +55,7 @@ Disconnect the login under Account › AI agents: https://app.zentei.io/account/
 ```sh
 bash tests/guard.sh
 bash tests/changelog.sh
+bash tests/tickets.sh
 ```
 
 This repository holds no secrets: every user logs in with their own Zentei account.

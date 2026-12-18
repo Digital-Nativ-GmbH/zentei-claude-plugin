@@ -45,6 +45,9 @@ if command -v python3 >/dev/null; then
   after 'git push' "$to   1a2b3c4d5..6e7f8a9b0  main -> main" | python3 -c 'import json,sys; o=json.load(sys.stdin)["hookSpecificOutput"]; assert o["hookEventName"]=="PostToolUse" and "log_changes" in o["additionalContext"]' && echo 'ok    the answer is JSON' || { echo 'FAIL  the answer is JSON'; failed=1; }
 fi
 
+check 'Then the tickets' 'the tickets of the push' 'git push' "$to   1a2b3c4d5..6e7f8a9b0  main -> main"
+case "$(ZENTEI_TICKETS=off after 'git push' "$to   1a2b3c4d5..6e7f8a9b0  main -> main")" in *'Then the tickets'*) echo 'FAIL  ZENTEI_TICKETS=off'; failed=1 ;; *log_changes*) echo 'ok    ZENTEI_TICKETS=off leaves the changelog' ;; *) echo 'FAIL  ZENTEI_TICKETS=off'; failed=1 ;; esac
+
 export ZENTEI_CHANGELOG=off
 check - 'ZENTEI_CHANGELOG=off' 'git push' "$to   1a2b3c4d5..6e7f8a9b0  main -> main"
 unset ZENTEI_CHANGELOG
